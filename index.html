@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTOS EXTREM | Catálogo de Vehículos y Motos</title>
+  <!-- Tabler Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #090c10;
+      --card-bg: #111620;
+      --cyan: #38bdf8;
+      --cyan-bright: #00f2fe;
+      --blue-dark: #1e293b;
+      --text: #f8fafc;
+      --text-dim: #94a3b8;
+      --border: #1e293b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, .brand-text { font-family: 'Montserrat', sans-serif; }
+
+    /* HEADER / NAVBAR */
+    header {
+      background: rgba(17, 22, 32, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+      padding: 15px 5%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .logo-container { display: flex; align-items: center; gap: 12px; }
+    .logo-icon {
+      width: 45px; height: 45px;
+      background: linear-gradient(135deg, #00f2fe, #4facfe);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: #000; font-size: 24px; font-weight: bold;
+    }
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #fff; }
+    .brand-sub { font-size: 10px; letter-spacing: 3px; color: var(--cyan); text-transform: uppercase; }
+
+    .nav-btn {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #000; padding: 10px 20px; border-radius: 8px;
+      font-weight: 700; text-decoration: none; font-size: 14px;
+      display: flex; align-items: center; gap: 6px; transition: 0.3s;
+    }
+    .nav-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 60px 5% 40px; text-align: center;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+    }
+    .hero h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; text-transform: uppercase; }
+    .hero h1 span { color: var(--cyan); }
+    .hero p { color: var(--text-dim); max-width: 600px; margin: 0 auto 30px; font-size: 16px; }
+
+    /* FILTROS */
+    .filters {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .filter-btn {
+      background: var(--card-bg); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 24px; border-radius: 30px; cursor: pointer; font-weight: 600;
+      display: flex; align-items: center; gap: 8px; transition: 0.3s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--cyan); color: #000; border-color: var(--cyan);
+    }
+
+    /* GRID CATALOGO */
+    .catalog {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px; padding: 0 5% 60px; max-width: 1300px; margin: 0 auto;
+    }
+
+    /* CARD VEHÍCULO */
+    .card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; transition: 0.3s;
+      display: flex; flex-direction: column;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--cyan); }
+
+    .card-img {
+      height: 200px; background-size: cover; background-position: center;
+      position: relative;
+    }
+    .badge-type {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(9, 12, 16, 0.85); backdrop-filter: blur(5px);
+      color: var(--cyan); padding: 4px 12px; border-radius: 20px;
+      font-size: 12px; font-weight: 700; border: 1px solid var(--cyan);
+    }
+    .badge-status {
+      position: absolute; top: 12px; right: 12px;
+      background: #10b981; color: #000; padding: 4px 12px; border-radius: 20px;
+      font-size: 12px; font-weight: 700;
+    }
+
+    .card-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+    .card-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .card-price { font-size: 24px; font-weight: 800; color: var(--cyan); margin-bottom: 15px; }
+
+    .specs-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      background: rgba(255,255,255,0.03); padding: 12px; border-radius: 10px;
+      margin-bottom: 20px; font-size: 13px; color: var(--text-dim);
+    }
+    .spec-item { display: flex; align-items: center; gap: 6px; }
+    .spec-item i { color: var(--cyan); font-size: 16px; }
+
+    .card-btn {
+      margin-top: auto; width: 100%; background: transparent;
+      border: 1px solid var(--cyan); color: var(--cyan);
+      padding: 12px; border-radius: 8px; font-weight: 700;
+      cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
+      transition: 0.3s; text-decoration: none;
+    }
+    .card-btn:hover { background: var(--cyan); color: #000; }
+
+    /* FOOTER */
+    footer {
+      background: var(--card-bg); border-top: 1px solid var(--border);
+      padding: 30px 5%; text-align: center; color: var(--text-dim); font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon"><i class="ti ti-steering-wheel"></i></div>
+      <div>
+        <div class="brand-title">AUTOS EXTREM</div>
+        <div class="brand-sub">Company & Motos L.J</div>
+      </div>
+    </div>
+    <a href="https://wa.me/" target="_blank" class="nav-btn">
+      <i class="ti ti-brand-whatsapp"></i> Contactar
+    </a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Encuentra tu próximo <span>Vehículo</span></h1>
+    <p>Catálogo exclusivo de coches y motos revisados con la máxima garantía. L.J Autos Extrem.</p>
+
+    <!-- FILTROS -->
+    <div class="filters">
+      <button class="filter-btn active"><i class="ti ti-layout-grid"></i> Todos</button>
+      <button class="filter-btn"><i class="ti ti-car"></i> Coches</button>
+      <button class="filter-btn"><i class="ti ti-motorbike"></i> Motos</button>
+    </div>
+  </section>
+
+  <!-- CATALOGO DE VEHÍCULOS -->
+  <main class="catalog">
+
+    <!-- VEHÍCULO 1 (Coche) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80');">
+        <span class="badge-type"><i class="ti ti-car"></i> Coche</span>
+        <span class="badge-status">Disponible</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Audi RS5 Sportback</div>
+        <div class="card-price">68.500 €</div>
+        <div class="specs-grid">
+          <div class="spec-item"><i class="ti ti-calendar"></i> 2022</div>
+          <div class="spec-item"><i class="ti ti-dashboard"></i> 35.000 km</div>
+          <div class="spec-item"><i class="ti ti-gas-station"></i> Gasolina</div>
+          <div class="spec-item"><i class="ti ti-manual-gearbox"></i> Automático</div>
+        </div>
+        <a href="https://wa.me/?text=Hola,%20estoy%20interesado%20en%20el%20Audi%20RS5" class="card-btn">
+          <i class="ti ti-brand-whatsapp"></i> Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- VEHÍCULO 2 (Moto) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80');">
+        <span class="badge-type"><i class="ti ti-motorbike"></i> Moto</span>
+        <span class="badge-status">Disponible</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Ducati Panigale V4</div>
+        <div class="card-price">24.900 €</div>
+        <div class="specs-grid">
+          <div class="spec-item"><i class="ti ti-calendar"></i> 2023</div>
+          <div class="spec-item"><i class="ti ti-dashboard"></i> 8.200 km</div>
+          <div class="spec-item"><i class="ti ti-gas-station"></i> Gasolina</div>
+          <div class="spec-item"><i class="ti ti-engine"></i> 1100 cc</div>
+        </div>
+        <a href="https://wa.me/?text=Hola,%20estoy%20interesado%20en%20la%20Ducati%20Panigale" class="card-btn">
+          <i class="ti ti-brand-whatsapp"></i> Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- VEHÍCULO 3 (Coche) -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80');">
+        <span class="badge-type"><i class="ti ti-car"></i> Coche</span>
+        <span class="badge-status">Disponible</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">BMW M4 Competition</div>
+        <div class="card-price">82.000 €</div>
+        <div class="specs-grid">
+          <div class="spec-item"><i class="ti ti-calendar"></i> 2023</div>
+          <div class="spec-item"><i class="ti ti-dashboard"></i> 18.000 km</div>
+          <div class="spec-item"><i class="ti ti-gas-station"></i> Gasolina</div>
+          <div class="spec-item"><i class="ti ti-manual-gearbox"></i> Automático</div>
+        </div>
+        <a href="https://wa.me/?text=Hola,%20estoy%20interesado%20en%20el%20BMW%20M4" class="card-btn">
+          <i class="ti ti-brand-whatsapp"></i> Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© AUTOS EXTREM - Company & Motos L.J | Tu concesionario de confianza</p>
+  </footer>
+
+</body>
+</html>
