@@ -41,13 +41,6 @@
     }
 
     .logo-container { display: flex; align-items: center; gap: 12px; }
-    .logo-icon {
-      width: 45px; height: 45px;
-      background: linear-gradient(135deg, #00f2fe, #4facfe);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      color: #000; font-size: 24px; font-weight: bold;
-    }
     .brand-title { font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #fff; }
     .brand-sub { font-size: 10px; letter-spacing: 3px; color: var(--cyan); text-transform: uppercase; }
 
@@ -91,7 +84,7 @@
     .card {
       background: var(--card-bg); border: 1px solid var(--border);
       border-radius: 16px; overflow: hidden; transition: 0.3s;
-      display: flex; flex-direction: column;
+      display: flex; flex-direction: column; cursor: pointer;
     }
     .card:hover { transform: translateY(-6px); border-color: var(--cyan); }
 
@@ -127,10 +120,48 @@
       margin-top: auto; width: 100%; background: transparent;
       border: 1px solid var(--cyan); color: var(--cyan);
       padding: 12px; border-radius: 8px; font-weight: 700;
-      cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
+      display: flex; justify-content: center; align-items: center; gap: 8px;
       transition: 0.3s; text-decoration: none;
     }
     .card-btn:hover { background: var(--cyan); color: #000; }
+
+    /* MODAL DETALLES DEL VEHÍCULO */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+      display: none; justify-content: center; align-items: center; z-index: 1000;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal-content {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; max-width: 700px; width: 100%; max-height: 90vh;
+      overflow-y: auto; position: relative; animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    .close-btn {
+      position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.6);
+      border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%;
+      font-size: 20px; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center;
+    }
+
+    .modal-img { width: 100%; height: 300px; object-fit: cover; }
+    .modal-body { padding: 25px; }
+    .modal-title { font-size: 26px; margin-bottom: 5px; }
+    .modal-price { font-size: 28px; color: var(--cyan); font-weight: 800; margin-bottom: 20px; }
+
+    .description { color: var(--text-dim); font-size: 14px; margin-bottom: 25px; line-height: 1.6; }
+
+    .btn-contact-wsp {
+      display: flex; justify-content: center; align-items: center; gap: 10px;
+      width: 100%; background: #25d366; color: #000; padding: 14px;
+      border-radius: 10px; font-weight: 800; text-decoration: none; font-size: 16px;
+      transition: 0.3s;
+    }
+    .btn-contact-wsp:hover { opacity: 0.9; transform: translateY(-2px); }
 
     /* FOOTER */
     footer {
@@ -144,9 +175,8 @@
   <!-- NAVBAR -->
   <header>
     <div class="logo-container">
-<div class="logo-container">
-      <img src="logo.png" alt="Autos Extrem Logo" style="height: 50px; border-radius: 8px;">
-    </div>
+      <img src="logo.png" alt="Autos Extrem Logo" style="height: 45px; border-radius: 8px;">
+      <div>
         <div class="brand-title">AUTOS EXTREM</div>
         <div class="brand-sub">Company & Motos L.J</div>
       </div>
@@ -161,11 +191,11 @@
     <h1>Encuentra tu próximo <span>Vehículo</span></h1>
     <p>Catálogo exclusivo de coches y motos revisados con la máxima garantía. L.J Autos Extrem.</p>
 
-    <!-- FILTROS -->
+    <!-- FILTROS FUNCIONALES -->
     <div class="filters">
-      <button class="filter-btn active"><i class="ti ti-layout-grid"></i> Todos</button>
-      <button class="filter-btn"><i class="ti ti-car"></i> Coches</button>
-      <button class="filter-btn"><i class="ti ti-motorbike"></i> Motos</button>
+      <button class="filter-btn active" onclick="filterCatalog('all', this)"><i class="ti ti-layout-grid"></i> Todos</button>
+      <button class="filter-btn" onclick="filterCatalog('coche', this)"><i class="ti ti-car"></i> Coches</button>
+      <button class="filter-btn" onclick="filterCatalog('moto', this)"><i class="ti ti-motorbike"></i> Motos</button>
     </div>
   </section>
 
@@ -173,7 +203,7 @@
   <main class="catalog">
 
     <!-- VEHÍCULO 1 (Coche) -->
-    <div class="card">
+    <div class="card" data-category="coche" onclick="openModal('Audi RS5 Sportback', '68.500 €', 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80', '2022', '35.000 km', 'Gasolina', 'Automático', 'Vehículo en estado impecable. Libro de revisiones al día en concesionario oficial Audi. Escape deportivo RS, asientos de cuero Nappa calefactables y techo panorámico.')">
       <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80');">
         <span class="badge-type"><i class="ti ti-car"></i> Coche</span>
         <span class="badge-status">Disponible</span>
@@ -187,14 +217,14 @@
           <div class="spec-item"><i class="ti ti-gas-station"></i> Gasolina</div>
           <div class="spec-item"><i class="ti ti-manual-gearbox"></i> Automático</div>
         </div>
-        <a href="https://wa.me/?text=Hola,%20estoy%20interesado%20en%20el%20Audi%20RS5" class="card-btn">
-          <i class="ti ti-brand-whatsapp"></i> Consultar por WhatsApp
-        </a>
+        <div class="card-btn">
+          <i class="ti ti-eye"></i> Ver detalles del vehículo
+        </div>
       </div>
     </div>
 
     <!-- VEHÍCULO 2 (Moto) -->
-    <div class="card">
+    <div class="card" data-category="moto" onclick="openModal('Ducati Panigale V4', '24.900 €', 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80', '2023', '8.200 km', 'Gasolina', '1100 cc', 'Superbike de altas prestaciones. Kit Akrapovic completo homologado, suspensiones Öhlins electrónicas y mantenimiento recién realizado en Autos Extrem L.J.')">
       <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80');">
         <span class="badge-type"><i class="ti ti-motorbike"></i> Moto</span>
         <span class="badge-status">Disponible</span>
@@ -208,14 +238,14 @@
           <div class="spec-item"><i class="ti ti-gas-station"></i> Gasolina</div>
           <div class="spec-item"><i class="ti ti-engine"></i> 1100 cc</div>
         </div>
-        <a href="https://wa.me/?text=Hola,%20estoy%20interesado%20en%20la%20Ducati%20Panigale" class="card-btn">
-          <i class="ti ti-brand-whatsapp"></i> Consultar por WhatsApp
-        </a>
+        <div class="card-btn">
+          <i class="ti ti-eye"></i> Ver detalles de la moto
+        </div>
       </div>
     </div>
 
     <!-- VEHÍCULO 3 (Coche) -->
-    <div class="card">
+    <div class="card" data-category="coche" onclick="openModal('BMW M4 Competition', '82.000 €', 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80', '2023', '18.000 km', 'Gasolina', 'Automático', 'Unidad nacional única. Paquete de carbono exterior e interior, frenos carbocerámicos y garantía oficial BMW vigente en Autos Extrem.')">
       <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80');">
         <span class="badge-type"><i class="ti ti-car"></i> Coche</span>
         <span class="badge-status">Disponible</span>
@@ -229,18 +259,89 @@
           <div class="spec-item"><i class="ti ti-gas-station"></i> Gasolina</div>
           <div class="spec-item"><i class="ti ti-manual-gearbox"></i> Automático</div>
         </div>
-        <a href="https://wa.me/?text=Hola,%20estoy%20interesado%20en%20el%20BMW%20M4" class="card-btn">
-          <i class="ti ti-brand-whatsapp"></i> Consultar por WhatsApp
-        </a>
+        <div class="card-btn">
+          <i class="ti ti-eye"></i> Ver detalles del vehículo
+        </div>
       </div>
     </div>
 
   </main>
+
+  <!-- MODAL / VENTANA FLOTANTE DE DETALLES -->
+  <div class="modal-overlay" id="productModal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeModalDirect()"><i class="ti ti-x"></i></button>
+      <img id="mImg" class="modal-img" src="" alt="Vehiculo">
+      <div class="modal-body">
+        <h2 id="mTitle" class="modal-title"></h2>
+        <div id="mPrice" class="modal-price"></div>
+        
+        <div class="specs-grid">
+          <div class="spec-item"><i class="ti ti-calendar"></i> <span id="mYear"></span></div>
+          <div class="spec-item"><i class="ti ti-dashboard"></i> <span id="mKm"></span></div>
+          <div class="spec-item"><i class="ti ti-gas-station"></i> <span id="mFuel"></span></div>
+          <div class="spec-item"><i class="ti ti-manual-gearbox"></i> <span id="mGear"></span></div>
+        </div>
+
+        <p id="mDesc" class="description"></p>
+
+        <a id="mWsp" href="#" target="_blank" class="btn-contact-wsp">
+          <i class="ti ti-brand-whatsapp"></i> Preguntar por este vehículo en WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer>
     <p>© AUTOS EXTREM - Company & Motos L.J | Tu concesionario de confianza</p>
   </footer>
 
+  <!-- SCRIPT DE INTERACCIÓN -->
+  <script>
+    // Abrir Modal de detalles
+    function openModal(title, price, img, year, km, fuel, gear, desc) {
+      document.getElementById('mTitle').innerText = title;
+      document.getElementById('mPrice').innerText = price;
+      document.getElementById('mImg').src = img;
+      document.getElementById('mYear').innerText = "Año: " + year;
+      document.getElementById('mKm').innerText = km;
+      document.getElementById('mFuel').innerText = fuel;
+      document.getElementById('mGear').innerText = gear;
+      document.getElementById('mDesc').innerText = desc;
+      
+      // Enlace personalizado de WhatsApp
+      const text = `Hola Autos Extrem, me interesa información sobre el ${title} (${price}).`;
+      document.getElementById('mWsp').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+      document.getElementById('productModal').classList.add('active');
+    }
+
+    // Cerrar Modal
+    function closeModalDirect() {
+      document.getElementById('productModal').classList.remove('active');
+    }
+
+    function closeModal(e) {
+      if (e.target.classList.contains('modal-overlay')) {
+        closeModalDirect();
+      }
+    }
+
+    // Filtrar por Coche / Moto
+    function filterCatalog(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.catalog .card');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
 </body>
 </html>
